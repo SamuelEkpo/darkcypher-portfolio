@@ -1,585 +1,813 @@
+import PortfolioEffects from "../components/PortfolioEffects";
 
-import Image from "next/image";
-
-import SkillsSection from "../components/SkillsSection";
-import ProjectsSection from "../components/ProjectsSection";
-import DarkCypherMethod from "../components/sections/DarkCypherMethod";
-
-const navigation = [
-  { label: "About", href: "#about" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Method", href: "#method" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Ventures", href: "#ventures" },
-  { label: "Contact", href: "#contact" },
-];
-
-const expertise = [
-  {
-    number: "01",
-    title: "Software Engineering",
-    description:
-      "Building software solutions through structured development, problem-solving, application architecture, database design, and continuous improvement.",
-  },
-  {
-    number: "02",
-    title: "Web Development",
-    description:
-      "Developing responsive websites and full-stack web applications using modern frontend and backend technologies, APIs, and database systems.",
-  },
-  {
-    number: "03",
-    title: "Cybersecurity",
-    description:
-      "Exploring application security, network security, vulnerability assessment, and practical penetration testing through ethical security practices.",
-  },
-  {
-    number: "04",
-    title: "AI & Automation",
-    description:
-      "Building AI-powered workflows and exploring intelligent agents, integrations, and automation solutions that help simplify repetitive tasks.",
-  },
-];
-
-type ContactIconName = "email" | "github" | "x" | "whatsapp";
-
-function ContactIcon({ name }: { name: ContactIconName }) {
-  const commonProps = {
-    width: 25,
-    height: 25,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    xmlns: "http://www.w3.org/2000/svg",
-    "aria-hidden": true as const,
-    focusable: false as const,
-  };
-
-  switch (name) {
-    case "email":
-      return (
-        <svg {...commonProps} stroke="currentColor" strokeWidth="1.7">
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path
-            d="m4 7 8 6 8-6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-
-    case "github":
-      return (
-        <svg {...commonProps} viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.78 2.08 3.37 1.48.1-.72.39-1.21.71-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.21 1.16-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.56 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.16 1.77 1.16 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
-        </svg>
-      );
-
-    case "x":
-      return (
-        <svg {...commonProps} fill="currentColor">
-          <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.36L5.6 22H2.48l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.26 3.9H5.4L17.8 20Z" />
-        </svg>
-      );
-
-    case "whatsapp":
-      return (
-        <svg {...commonProps} viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.04 2a9.91 9.91 0 0 0-8.5 15.01L2.1 22l5.12-1.34A9.95 9.95 0 1 0 12.04 2Zm0 18.08a8.1 8.1 0 0 1-4.12-1.12l-.3-.18-3.04.8.81-2.96-.2-.31a8.12 8.12 0 1 1 6.85 3.77Zm4.45-6.08c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.02.4 1.37.51.58.18 1.1.15 1.51.09.46-.07 1.43-.59 1.63-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z" />
-        </svg>
-      );
-  }
-}
-
-const contactLinks: {
-  name: ContactIconName;
-  label: string;
-  href: string;
-  primary?: boolean;
-  external?: boolean;
-}[] = [
-  {
-    name: "email",
-    label: "Email",
-    href: "mailto:samueljackie157@gmail.com",
-  },
-  {
-    name: "github",
-    label: "GitHub",
-    href: "https://github.com/SamuelEkpo",
-    external: true,
-  },
-  {
-    name: "x",
-    label: "X",
-    href: "https://x.com/Sterling_Tech19",
-    external: true,
-  },
-  {
-    name: "whatsapp",
-    label: "WhatsApp",
-    href: "https://wa.me/2347078222486?text=Hello%20Samuel%2C%20I%20visited%20your%20DarkCypher%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.",
-    primary: true,
-    external: true,
-  },
-];
-
-const whatsappProjectLink =
-  "https://wa.me/2347078222486?text=Hello%20Samuel%2C%20I%20visited%20your%20DarkCypher%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.";
-
+/**
+ * Homepage — the approved DarkCypher portfolio design (Okpala-inspired
+ * layout) ported to Next.js. Static markup is server-rendered here;
+ * interactive behaviours live in <PortfolioEffects />.
+ */
 export default function Home() {
   return (
-    <main>
-      {/* Header */}
-      <header className="site-header">
-        <a className="brand" href="#home" aria-label="DarkCypher home">
-          DARK<span>CYPHER</span>
-          <span className="brand-mark">.</span>
-        </a>
-
-        <nav className="navigation" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
+    <>
+      <header className="top" id="topbar">
+        <div className="wrap top-in">
+          <a className="brand" href="#top">
+            Samuel Ekpo <span>(DarkCypher)</span>
+          </a>
+          <nav className="main" aria-label="Main">
+            <a href="#adith" data-nav="adith">
+              ADITH
             </a>
-          ))}
-        </nav>
-
-        <a
-          className="header-cta"
-          href={whatsappProjectLink}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Discuss a project <span aria-hidden="true">&#8599;</span>
-        </a>
+            <a href="#about" data-nav="about">
+              About
+            </a>
+            <a href="#projects" data-nav="projects">
+              Projects
+            </a>
+            <a href="#skills" data-nav="skills">
+              Skills
+            </a>
+            <a href="#questions" data-nav="questions">
+              Questions
+            </a>
+            <a href="#contact" data-nav="contact">
+              Contact
+            </a>
+          </nav>
+          <div className="top-right">
+            <button
+              className="theme-btn"
+              id="themeBtn"
+              type="button"
+              aria-label="Toggle dark mode"
+            >
+              <i className="fa-solid fa-moon" id="themeIcon"></i>
+              <span id="themeLabel">Dark</span>
+            </button>
+          </div>
+        </div>
       </header>
 
-      {/* Hero */}
-      <section className="hero" id="home">
-        <div className="hero-content">
-          <p className="eyebrow">
-            <span className="status-dot" />
-            SOFTWARE ENGINEERING &#183; WEB DEVELOPMENT &#183; AI AUTOMATION
-          </p>
+      <main id="top">
+        <div className="wrap">
+          {/* HERO */}
+          <section className="hero">
+            <div className="hero-grid">
+              <div>
+                <p className="badge-avail rise d1">
+                  <span className="dot" aria-hidden="true"></span>Available for
+                  projects
+                </p>
+                <p className="roles rise d1">
+                  Co-founder of ADITH · CEO of Sterling Technologies
+                </p>
+                <h1 className="rise d2">Hi, I&rsquo;m Samuel.</h1>
+                <p className="intro rise d3">
+                  Most people know me as <em>DarkCypher</em>. I&rsquo;m a
+                  Nigerian software engineer and technology entrepreneur. I
+                  co-founded ADITH with Okpala Samuel and Paul Adamu, I lead
+                  Sterling Technologies as CEO, and I&rsquo;m building
+                  AetherMind, Skyline Air and Corvo AI while I study in
+                  Calabar, Nigeria.
+                </p>
+                <div className="cta-row rise d4">
+                  <a className="btn btn-acc" href="#adith">
+                    Meet ADITH
+                  </a>
+                  <a className="btn btn-ghost" href="#contact">
+                    Get in touch
+                  </a>
+                </div>
+                <p className="currently rise d5">
+                  <span className="dot" aria-hidden="true"></span>
+                  <span>
+                    <b>Currently:</b> rounding up Skyline Air for launch and
+                    leading Sterling Technologies.
+                  </span>
+                </p>
+              </div>
+              <figure className="portrait rise d3">
+                <div className="frame">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/portrait.webp"
+                    alt="Portrait of Samuel Amos Ekpo in a lime-green traditional outfit, standing against a deep-navy studio backdrop"
+                  />
+                </div>
+                <figcaption>
+                  <b>Samuel Amos Ekpo</b> / DarkCypher
+                </figcaption>
+              </figure>
+            </div>
+          </section>
 
-          <h1>
-            I build websites,
-            <br />
-            <span>applications &amp; AI solutions.</span>
-          </h1>
-
-          <p className="hero-description">
-            I&apos;m Samuel Ekpo, known professionally as DarkCypher. I develop
-            modern websites, full-stack applications, and practical AI
-            automation solutions. I work with businesses, individuals, and
-            teams to turn ideas and technical requirements into useful digital
-            products.
-          </p>
-
-          <div className="hero-actions">
-            <a
-              className="button-primary"
-              href={whatsappProjectLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Discuss a project <span aria-hidden="true">&#8599;</span>
-            </a>
-
-            <a className="button-secondary" href="#projects">
-              View my work
-            </a>
-          </div>
-        </div>
-
-        <div className="hero-visual">
-          <div className="hero-image-frame">
-            <Image
-              src="/images/darkcypher-social-preview.png"
-              alt="Anonymous hooded figure working at multiple computer monitors in a dark room"
-              fill
-              priority
-              sizes="(max-width: 900px) 90vw, 48vw"
-              className="hero-image"
-            />
-
-            <div className="hero-image-overlay" />
-
-            <span className="visual-label">DARK CYPHER / 001</span>
-
-            <span className="visual-coordinate">
-              TECHNOLOGY WITH PURPOSE
-            </span>
-          </div>
-        </div>
-
-        <div className="hero-footer">
-          <span>INDEPENDENT THINKING. PURPOSEFUL ENGINEERING.</span>
-          <span>SCROLL TO EXPLORE &#8595;</span>
-        </div>
-      </section>
-
-      {/* About */}
-      <section className="about-section section-container" id="about">
-        <div className="section-heading">
-          <p className="eyebrow">01 / ABOUT</p>
-
-          <h2>
-            Curiosity drives the work.
-            <span> Purpose defines the result.</span>
-          </h2>
-        </div>
-
-        <div className="about-content">
-          <p>
-            I am Samuel Ekpo, known professionally as DarkCypher. I am a
-            software engineer and aspiring ethical hacker with a strong
-            interest in understanding how technology works and using that
-            knowledge to solve real-world problems.
-          </p>
-
-          <p>
-            My technical work and interests span software development, web
-            technologies, artificial intelligence, automation, computer
-            networking, and cybersecurity. I enjoy designing applications,
-            developing backend systems, integrating APIs, and finding practical
-            ways to make digital products more useful and reliable.
-          </p>
-
-          <p>
-            I am interested in working with businesses, individuals, and
-            development teams that need help building websites, web
-            applications, or automation workflows. Through my involvement with
-            FIOS Grid, I also contribute to technology education and digital
-            innovation.
-          </p>
-
-          <p>
-            My long-term vision is to become a highly skilled software engineer
-            and ethical hacker, build useful technology platforms, and
-            contribute to a safer and more innovative digital world.
-          </p>
-        </div>
-      </section>
-
-      {/* Expertise */}
-      <section
-        className="expertise-section section-container"
-        id="expertise"
-      >
-        <div className="section-heading">
-          <p className="eyebrow">02 / EXPERTISE</p>
-
-          <h2>
-            Areas of <span>focus.</span>
-          </h2>
-
-          <p className="section-description">
-            Technical disciplines and services I work with to solve problems
-            and build digital solutions.
-          </p>
-        </div>
-
-        <div className="expertise-grid">
-          {expertise.map((item) => (
-            <article className="expertise-card" key={item.number}>
-              <span className="card-number">{item.number}</span>
-
-              <h3>{item.title}</h3>
-
-              <p>{item.description}</p>
-
-              <span className="card-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* The DarkCypher Method */}
-      <DarkCypherMethod />
-
-      {/* Technical Capabilities */}
-      <SkillsSection />
-
-      {/* Projects */}
-      <ProjectsSection />
-
-      {/* Ventures â€” Sterling Technologies */}
-      <section
-        className="ventures-section section-container"
-        id="ventures"
-      >
-        <div className="section-heading">
-          <p className="eyebrow">06 / OUR VENTURE</p>
-
-          <h2>
-            Building a technology ecosystem.
-            <span> Creating opportunities.</span>
-          </h2>
-
-          <p className="section-description">
-            Beyond individual projects, I am building a technology company
-            focused on digital solutions, professional talent, and technology
-            education.
-          </p>
-        </div>
-
-        <article className="ventures-card">
-          {/* Company identity */}
-          <div className="ventures-card-header">
-            <span className="ventures-label">
-              Founder-led technology venture
-            </span>
-
-            <span className="ventures-year">
-              EST. 2026
-            </span>
-          </div>
-
-          <div className="ventures-identity">
-            <h3 className="ventures-brand">
-              STERLING<span>.</span>
-            </h3>
-
-            <p className="ventures-company-name">
-              Sterling Technologies
-            </p>
-
-            <p className="ventures-tagline">
-              Technology That Moves Business Forward.
-            </p>
-          </div>
-
-          {/* Company introduction */}
-          <div className="ventures-introduction">
-            <p className="ventures-description">
-              Sterling Technologies is an online-first technology company built
-              around the belief that technology should create meaningful
-              opportunities, solve practical problems, and help businesses
-              move forward.
-            </p>
-
-            <p className="ventures-description">
-              Our ecosystem brings together digital solutions, professional
-              talent, and technology education. We aim to make useful
-              technology services and learning opportunities more accessible
-              to businesses, individuals, and aspiring technology professionals.
-            </p>
-          </div>
-
-          {/* Company divisions */}
-          <div className="ventures-divisions">
-            <div className="ventures-subheading">
-              <p className="eyebrow">OUR ECOSYSTEM</p>
-
-              <h3>Three connected pillars.</h3>
-
-              <p>
-                Different capabilities working towards one purpose:
-                creating meaningful value through technology.
+          {/* STATS */}
+          <div className="stats" id="stats" aria-label="At a glance">
+            <div className="stat">
+              <p className="n">
+                <span data-count="6">6</span>
               </p>
+              <p className="l">Projects in the portfolio</p>
             </div>
-
-            <div className="ventures-division-grid">
-              <article className="ventures-division">
-                <span className="ventures-division-number">01</span>
-
-                <div className="ventures-division-icon" aria-hidden="true">
-                  <span>&#9672;</span>
-                </div>
-
-                <h4>Digital Solutions</h4>
-
-                <p>
-                  Technology services designed to help businesses and
-                  individuals establish, improve, and manage their digital
-                  capabilities, presence, and operations.
-                </p>
-
-                <span className="ventures-division-caption">
-                  BUILD Â· IMPROVE Â· MANAGE
-                </span>
-              </article>
-
-              <article className="ventures-division">
-                <span className="ventures-division-number">02</span>
-
-                <div className="ventures-division-icon" aria-hidden="true">
-                  <span>&#9678;</span>
-                </div>
-
-                <h4>Sterling Professionals</h4>
-
-                <p>
-                  Our remote professional network connects clients with
-                  skilled digital professionals and encourages collaboration
-                  across different areas of technology. The network is an
-                  established initiative that continues to grow and develop.
-                </p>
-
-                <span className="ventures-division-caption">
-                  CONNECT Â· COLLABORATE Â· GROW
-                </span>
-              </article>
-
-              <article className="ventures-division">
-                <span className="ventures-division-number">03</span>
-
-                <div className="ventures-division-icon" aria-hidden="true">
-                  <span>&#10022;</span>
-                </div>
-
-                <h4>Sterling Tech Academy</h4>
-
-                <p>
-                  Our online learning division provides technology education
-                  and practical learning opportunities for people who want
-                  to develop their technical knowledge and digital skills.
-                </p>
-
-                <span className="ventures-division-caption">
-                  LEARN Â· DEVELOP Â· ADVANCE
-                </span>
-              </article>
-            </div>
-          </div>
-
-          {/* Mission and vision */}
-          <div className="ventures-purpose">
-            <div className="ventures-purpose-item">
-              <span className="ventures-detail-label">
-                OUR MISSION
-              </span>
-
-              <h4>
-                Making technology more accessible and useful.
-              </h4>
-
-              <p>
-                To deliver digital solutions, create professional
-                opportunities, and support the development of technology
-                skills through an interconnected digital ecosystem.
+            <div className="stat">
+              <p className="n">
+                <span data-count="3">3</span>
               </p>
+              <p className="l">Companies under ADITH</p>
             </div>
-
-            <div className="ventures-purpose-item">
-              <span className="ventures-detail-label">
-                OUR VISION
-              </span>
-
-              <h4>
-                Building a trusted technology ecosystem.
-              </h4>
-
-              <p>
-                To connect businesses, professionals, and learners while
-                contributing to digital innovation and technological
-                development in Nigeria and internationally.
+            <div className="stat">
+              <p className="n">
+                <span data-count="2">2</span>
+              </p>
+              <p className="l">Live products you can visit today</p>
+            </div>
+            <div className="stat">
+              <p className="n">
+                <span data-count="8">8</span>
+              </p>
+              <p className="l">
+                Skill areas across software, security, AI &amp; cloud
               </p>
             </div>
           </div>
 
-          {/* Operating model */}
-          <div className="ventures-operating-model">
-            <div className="ventures-operating-heading">
-              <span className="ventures-detail-label">
-                OUR OPERATING MODEL
-              </span>
-
-              <h4>Online-first. Globally minded.</h4>
-            </div>
-
+          {/* ADITH */}
+          <section className="adith" id="adith">
+            <p className="kicker">ADITH, the parent company</p>
+            <h2>
+              <span className="y">A</span>dvancing{" "}
+              <span className="y">D</span>igital <span className="y">I</span>
+              nnovation <span className="y">T</span>hrough{" "}
+              <span className="y">H</span>uman
+            </h2>
             <p>
-              Sterling Technologies operates remotely, allowing its digital
-              services, professional collaborations, and online education
-              initiatives to reach people beyond geographical boundaries.
-              Our initial market focus is Nigeria, with an international
-              outlook.
+              <b>ADITH</b> is the parent company of three startups:{" "}
+              <b>Sephry Tech</b>, <b>Sterling Technologies</b> and{" "}
+              <b>Rizzbase</b>. It was founded by three people:{" "}
+              <b>Okpala Samuel</b>, <b>Samuel Amos Ekpo</b> and{" "}
+              <b>Paul Adamu</b>.
             </p>
+            <p>Samuel Amos Ekpo is CEO of Sterling Technologies.</p>
+          </section>
+
+          {/* STERLING TECHNOLOGIES */}
+          <section className="sterling" id="sterling">
+            <p className="kicker">
+              <i className="fa-solid fa-building"></i>Sterling Technologies ·
+              his company
+            </p>
+            <h2>Technology That Moves Business Forward.</h2>
+            <p className="lede">
+              Sterling Technologies is an <b>online-first technology company</b>{" "}
+              built on the belief that technology should create meaningful
+              opportunities, solve practical problems, and help businesses move
+              forward. It is founded and led by <b>Samuel Amos Ekpo</b>,
+              Founder/CEO, and works through three connected pillars:
+            </p>
+            <div className="pillars">
+              <div className="pillar">
+                <i className="fa-solid fa-laptop-code"></i>
+                <h3>Digital Solutions</h3>
+                <p>
+                  Technology services helping businesses establish, improve and
+                  manage their digital presence and operations.
+                </p>
+              </div>
+              <div className="pillar">
+                <i className="fa-solid fa-users"></i>
+                <h3>Sterling Professionals</h3>
+                <p>
+                  A remote professional network connecting clients with skilled
+                  digital professionals.
+                </p>
+              </div>
+              <div className="pillar">
+                <i className="fa-solid fa-graduation-cap"></i>
+                <h3>Sterling Tech Academy</h3>
+                <p>
+                  Online technology education and practical learning for the
+                  next generation of builders.
+                </p>
+              </div>
+            </div>
+            <div className="sterling-foot">
+              <span className="tag-pill">
+                <i className="fa-solid fa-globe"></i>Online-first. Globally
+                minded.
+              </span>
+              <a
+                className="tag-pill"
+                href="https://www.instagram.com/sterling_tech19"
+                target="_blank"
+                rel="noopener"
+              >
+                <i className="fa-brands fa-instagram"></i>@sterling_tech19
+              </a>
+              <span className="who">
+                Founded &amp; led by <b>Samuel Amos Ekpo</b> — Founder/CEO
+              </span>
+            </div>
+          </section>
+
+          {/* 01 ABOUT */}
+          <section className="row" id="about">
+            <div className="side">
+              <p className="num">01 &nbsp;·&nbsp; About</p>
+              <h2>About</h2>
+            </div>
+            <div className="about-grid rv">
+              <div className="about-text">
+                <p>
+                  I am Samuel Ekpo, known professionally as DarkCypher. I am a
+                  software engineer and aspiring ethical hacker with a strong
+                  interest in understanding how technology works and using that
+                  knowledge to solve real-world problems.
+                </p>
+                <p>
+                  My work spans software development, web technologies,
+                  artificial intelligence, automation, computer networking and
+                  cybersecurity — designing applications, developing backend
+                  systems, integrating APIs, and making digital products more
+                  useful and reliable.
+                </p>
+              </div>
+              <dl className="facts">
+                <div className="fact">
+                  <dt>Full name</dt>
+                  <dd>Samuel Amos Ekpo</dd>
+                </div>
+                <div className="fact">
+                  <dt>Known as</dt>
+                  <dd>DarkCypher</dd>
+                </div>
+                <div className="fact">
+                  <dt>Based in</dt>
+                  <dd>Calabar, Nigeria</dd>
+                </div>
+                <div className="fact">
+                  <dt>Focus</dt>
+                  <dd>
+                    Software engineering, AI engineering, automation and
+                    cybersecurity
+                  </dd>
+                </div>
+                <div className="fact">
+                  <dt>Co-founder of</dt>
+                  <dd>ADITH (with Okpala Samuel and Paul Adamu)</dd>
+                </div>
+                <div className="fact">
+                  <dt>Also leads</dt>
+                  <dd>Sterling Technologies (CEO)</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          {/* 02 PROJECTS */}
+          <section className="row" id="projects">
+            <div className="side">
+              <p className="num">02 &nbsp;·&nbsp; Projects</p>
+              <h2>Projects</h2>
+            </div>
+            <div className="rv">
+              <article className="proj">
+                <span className="ptile">
+                  <i className="fa-solid fa-brain"></i>
+                </span>
+                <h3>AetherMind</h3>
+                <p>
+                  An AI software-engineering platform: code intelligence, a
+                  coding agent and developer automation for engineering teams.
+                  <a
+                    className="chip live"
+                    href="https://aethermind-site.onrender.com"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <span className="cdot"></span>Live{" "}
+                    <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </p>
+              </article>
+              <article className="proj">
+                <span className="ptile">
+                  <i className="fa-solid fa-plane"></i>
+                </span>
+                <h3>Skyline Air</h3>
+                <p>
+                  A full airline booking and management system — flights,
+                  bookings, ticketing, check-in and real online payments.
+                  <a
+                    className="chip live"
+                    href="https://skyline-air-frontend.onrender.com"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <span className="cdot"></span>Live{" "}
+                    <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </p>
+              </article>
+              <article className="proj">
+                <span className="ptile">
+                  <i className="fa-solid fa-crow"></i>
+                </span>
+                <h3>Corvo AI</h3>
+                <p>
+                  A business AI assistant built to help business owners and
+                  content creators get more done.
+                  <span className="chip">In development</span>
+                </p>
+              </article>
+              <article className="proj">
+                <span className="ptile">
+                  <i className="fa-solid fa-shield-halved"></i>
+                </span>
+                <h3>SentinelDesk</h3>
+                <p>
+                  A defensive cybersecurity platform for monitoring authorised
+                  assets, vulnerabilities and incidents.
+                  <span className="chip">In development</span>
+                </p>
+              </article>
+              <article className="proj">
+                <span className="ptile">
+                  <i className="fa-solid fa-diagram-project"></i>
+                </span>
+                <h3>FIOS Grid</h3>
+                <p>
+                  The FIOS Grid Digital Ecosystem — a full-stack platform
+                  connecting clients with digital professionals, with FIOS Grid
+                  Tech Academy for technology education.
+                  <span className="chip">In development</span>
+                </p>
+              </article>
+              <article className="proj">
+                <span className="ptile">
+                  <i className="fa-solid fa-calendar-check"></i>
+                </span>
+                <h3>BookSmart</h3>
+                <p>
+                  An appointment and scheduling SaaS for service businesses.
+                  <span className="chip">In development</span>
+                </p>
+              </article>
+            </div>
+          </section>
+
+          {/* SERVICES */}
+          <section className="row" id="services">
+            <div className="side">
+              <p className="num">— &nbsp;·&nbsp; Services</p>
+              <h2 className="tight">What I can build for you</h2>
+            </div>
+            <div className="rv">
+              <div className="svc-grid">
+                <article className="svc">
+                  <span className="stile">
+                    <i className="fa-solid fa-code"></i>
+                  </span>
+                  <h3>Software Engineering</h3>
+                  <p>
+                    Backend systems, APIs and platforms designed to be secure,
+                    maintainable and ready to grow with your product.
+                  </p>
+                </article>
+                <article className="svc">
+                  <span className="stile">
+                    <i className="fa-solid fa-globe"></i>
+                  </span>
+                  <h3>Web Development</h3>
+                  <p>
+                    Fast, responsive websites and web apps — from landing pages
+                    to full business platforms — built with modern tooling.
+                  </p>
+                </article>
+                <article className="svc">
+                  <span className="stile">
+                    <i className="fa-solid fa-shield-halved"></i>
+                  </span>
+                  <h3>Cybersecurity</h3>
+                  <p>
+                    Security reviews, secure API design and vulnerability
+                    assessment — find weaknesses before attackers do.
+                  </p>
+                </article>
+                <article className="svc">
+                  <span className="stile">
+                    <i className="fa-solid fa-robot"></i>
+                  </span>
+                  <h3>AI &amp; Automation</h3>
+                  <p>
+                    AI assistants, LLM-powered features and workflow automation
+                    that save time and cut repetitive work.
+                  </p>
+                </article>
+              </div>
+              <div className="svc-cta">
+                <p>Have something to build?</p>
+                <a
+                  className="btn btn-wa"
+                  href="https://wa.me/2347078222486"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i className="fa-brands fa-whatsapp"></i>Discuss a project
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* 03 SKILLS */}
+          <section className="row" id="skills">
+            <div className="side">
+              <p className="num">03 &nbsp;·&nbsp; Skills</p>
+              <h2>Skills and interests</h2>
+            </div>
+            <div className="rv">
+              <div className="skills-grid">
+                <div className="skill-col">
+                  <h3>Software</h3>
+                  <ul>
+                    <li>
+                      <i className="devicon-typescript-plain colored"></i>
+                      TypeScript
+                    </li>
+                    <li>
+                      <i className="devicon-react-original colored"></i>React
+                      and Next.js
+                    </li>
+                    <li>
+                      <i className="devicon-nodejs-plain colored"></i>Node.js
+                    </li>
+                    <li>
+                      <i className="devicon-python-plain colored"></i>Python
+                    </li>
+                    <li>
+                      <i className="devicon-postgresql-plain colored"></i>
+                      PostgreSQL and Prisma
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-plug"></i>REST APIs
+                    </li>
+                  </ul>
+                </div>
+                <div className="skill-col">
+                  <h3>Security</h3>
+                  <ul>
+                    <li>
+                      <i className="fa-solid fa-shield-halved"></i>Application
+                      security
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-list-ol"></i>OWASP Top 10
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-lock"></i>Secure API design
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-key"></i>Authentication and
+                      access control
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-magnifying-glass"></i>
+                      Vulnerability assessment
+                    </li>
+                  </ul>
+                </div>
+                <div className="skill-col">
+                  <h3>AI</h3>
+                  <ul>
+                    <li>
+                      <i className="fa-solid fa-robot"></i>AI agents
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-brain"></i>LLM integration
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-layer-group"></i>RAG
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-link"></i>LangChain
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-gears"></i>Business automation
+                    </li>
+                  </ul>
+                </div>
+                <div className="skill-col">
+                  <h3>Cloud</h3>
+                  <ul>
+                    <li>
+                      <i className="fa-brands fa-aws"></i>AWS
+                    </li>
+                    <li>
+                      <i className="devicon-azure-plain colored"></i>Azure
+                    </li>
+                    <li>
+                      <i className="devicon-googlecloud-plain colored"></i>
+                      Google Cloud
+                    </li>
+                    <li>
+                      <i className="devicon-docker-plain colored"></i>Docker
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-code-branch"></i>CI/CD
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-cloud-arrow-up"></i>Vercel and
+                      Render
+                    </li>
+                    <li>
+                      <i className="fa-brands fa-cloudflare"></i>Cloudflare
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <p className="skills-note">
+                These are working interests and tools, not a claim of mastery
+                of every technology listed.
+              </p>
+            </div>
+          </section>
+
+          {/* MARQUEE */}
+          <div className="marquee" aria-label="Core technologies">
+            <div className="marquee-track">
+              <div className="mq-group">
+                <span>TypeScript</span>
+                <span>React</span>
+                <span>Next.js</span>
+                <span>Node.js</span>
+                <span>Python</span>
+                <span>PostgreSQL</span>
+                <span>Prisma</span>
+                <span>LangChain</span>
+                <span>Docker</span>
+                <span>AWS</span>
+                <span>Azure</span>
+                <span>Google Cloud</span>
+                <span>Cloudflare</span>
+                <span>REST APIs</span>
+              </div>
+              <div className="mq-group" aria-hidden="true">
+                <span>TypeScript</span>
+                <span>React</span>
+                <span>Next.js</span>
+                <span>Node.js</span>
+                <span>Python</span>
+                <span>PostgreSQL</span>
+                <span>Prisma</span>
+                <span>LangChain</span>
+                <span>Docker</span>
+                <span>AWS</span>
+                <span>Azure</span>
+                <span>Google Cloud</span>
+                <span>Cloudflare</span>
+                <span>REST APIs</span>
+              </div>
+            </div>
           </div>
 
-          {/* Leadership */}
-          <div className="ventures-leadership">
-            <span className="ventures-detail-label">
-              FOUNDER &amp; LEADERSHIP
-            </span>
+          {/* 04 MISSION */}
+          <section className="row" id="mission">
+            <div className="side">
+              <p className="num">04 &nbsp;·&nbsp; Mission</p>
+              <h2>Mission</h2>
+            </div>
+            <div className="rv">
+              <p className="mission-lede">
+                To build useful technology platforms through purposeful
+                engineering — and contribute to a safer, more innovative
+                digital world.
+              </p>
+              <div className="goal">
+                <h3>Goal</h3>
+                <p>
+                  Grow Sterling Technologies into a globally competitive
+                  technology company.
+                </p>
+              </div>
+              <div className="goal">
+                <h3>Goal</h3>
+                <p>Ship AI-powered products through AetherMind and Corvo AI.</p>
+              </div>
+              <div className="goal">
+                <h3>Goal</h3>
+                <p>
+                  Become a highly skilled software engineer and ethical hacker.
+                </p>
+              </div>
+              <div className="goal">
+                <h3>Long term</h3>
+                <p>
+                  Build an ecosystem where digital solutions, professional
+                  talent and technology education reinforce each other —
+                  Sterling&rsquo;s three pillars: Digital Solutions, Sterling
+                  Professionals and Sterling Tech Academy.
+                </p>
+              </div>
+            </div>
+          </section>
 
-            <h4>Ekpo Samuel Amos</h4>
+          {/* 05 QUESTIONS */}
+          <section className="row" id="questions">
+            <div className="side">
+              <p className="num">05 &nbsp;·&nbsp; Questions</p>
+              <h2 className="tight">Questions people ask</h2>
+            </div>
+            <div className="rv">
+              <div className="qa open">
+                <button
+                  className="qa-head"
+                  type="button"
+                  aria-expanded="true"
+                >
+                  <span className="q">Who is Samuel Ekpo?</span>
+                  <span className="chev">
+                    <i className="fa-solid fa-chevron-down"></i>
+                  </span>
+                </button>
+                <div className="qa-panel">
+                  <div>
+                    <p>
+                      Samuel Amos Ekpo, known as DarkCypher, is a Nigerian
+                      software engineer and technology entrepreneur,
+                      co-founder of ADITH and CEO of Sterling Technologies.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="qa">
+                <button
+                  className="qa-head"
+                  type="button"
+                  aria-expanded="false"
+                >
+                  <span className="q">What is ADITH?</span>
+                  <span className="chev">
+                    <i className="fa-solid fa-chevron-down"></i>
+                  </span>
+                </button>
+                <div className="qa-panel">
+                  <div>
+                    <p>
+                      ADITH stands for Advancing Digital Innovation Through
+                      Human. It is the parent company of Sephry Tech, Sterling
+                      Technologies and Rizzbase, founded by Okpala Samuel,
+                      Samuel Amos Ekpo and Paul Adamu.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="qa">
+                <button
+                  className="qa-head"
+                  type="button"
+                  aria-expanded="false"
+                >
+                  <span className="q">Who is DarkCypher?</span>
+                  <span className="chev">
+                    <i className="fa-solid fa-chevron-down"></i>
+                  </span>
+                </button>
+                <div className="qa-panel">
+                  <div>
+                    <p>
+                      DarkCypher is his professional brand name as a software
+                      engineer and aspiring ethical hacker.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="qa">
+                <button
+                  className="qa-head"
+                  type="button"
+                  aria-expanded="false"
+                >
+                  <span className="q">What is he building?</span>
+                  <span className="chev">
+                    <i className="fa-solid fa-chevron-down"></i>
+                  </span>
+                </button>
+                <div className="qa-panel">
+                  <div>
+                    <p>
+                      AetherMind, Skyline Air, Corvo AI, SentinelDesk, FIOS
+                      Grid and BookSmart.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="qa">
+                <button
+                  className="qa-head"
+                  type="button"
+                  aria-expanded="false"
+                >
+                  <span className="q">Where is he based?</span>
+                  <span className="chev">
+                    <i className="fa-solid fa-chevron-down"></i>
+                  </span>
+                </button>
+                <div className="qa-panel">
+                  <div>
+                    <p>
+                      Calabar, Cross River State, Nigeria — working online-first
+                      with a global outlook.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
 
-            <p className="ventures-leadership-role">
-              Founder &amp; Chief Executive Officer
-            </p>
-
-            <p>
-              Sterling Technologies is a founder-led venture established with a
-              long-term commitment to technology, innovation, professional
-              development, and practical digital solutions.
-            </p>
-          </div>
-
-          {/* Company footer */}
-          <div className="ventures-card-footer">
-            <span>Sterling Technologies</span>
-
-            <span>TECHNOLOGY WITH PURPOSE.</span>
-          </div>
-        </article>
-      </section>
-
-      {/* Contact */}
-      <section className="contact-section section-container" id="contact">
-        <p className="eyebrow">07 / CONTACT</p>
-
-        <h2>
-          Have a project in mind?
-          <br />
-          <span>Let&apos;s discuss how to build it.</span>
-        </h2>
-
-        <p>
-          Need a website, a web application, or an AI-powered automation
-          workflow? Share what you are working on, the problem you want to
-          solve, and what you need. I&apos;d be glad to discuss the project and
-          explore how I can help.
-        </p>
-
-        <div
-          className="contact-links"
-          aria-label="Contact and social profiles"
-        >
-          {contactLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`contact-link contact-icon-link${
-                link.primary ? " contact-link-primary" : ""
-              }`}
-              aria-label={link.label}
-              title={link.label}
-              {...(link.external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              <ContactIcon name={link.name} />
+          {/* 06 CONTACT */}
+          <section className="contact" id="contact">
+            <p className="num">06 &nbsp;·&nbsp; Contact</p>
+            <h2>Contact</h2>
+            <h2 className="hello disp">Say hello</h2>
+            <a className="mail" href="mailto:samueljackie157@gmail.com">
+              <i className="fa-solid fa-envelope"></i>
+              samueljackie157@gmail.com
             </a>
-          ))}
+            <div className="socials">
+              <a
+                href="https://github.com/SamuelEkpo"
+                target="_blank"
+                rel="noopener"
+              >
+                <i className="fa-brands fa-github"></i>GitHub
+              </a>
+              <a
+                href="https://x.com/Sterling_Tech19"
+                target="_blank"
+                rel="noopener"
+              >
+                <i className="fa-brands fa-x-twitter"></i>X
+              </a>
+              <a
+                href="https://www.instagram.com/sterling_tech19"
+                target="_blank"
+                rel="noopener"
+              >
+                <i className="fa-brands fa-instagram"></i>Instagram
+              </a>
+              <a
+                href="https://wa.me/2347078222486"
+                target="_blank"
+                rel="noopener"
+              >
+                <i className="fa-brands fa-whatsapp"></i>WhatsApp
+              </a>
+            </div>
+          </section>
         </div>
-      </section>
+      </main>
 
-      {/* Footer */}
-      <footer className="site-footer">
-        <a className="brand" href="#home" aria-label="DarkCypher home">
-          DARK<span>CYPHER</span>
-          <span className="brand-mark">.</span>
-        </a>
-
-        <p>Independent thinking. Purposeful engineering.</p>
-
-        <span>&#169; 2026 DARKCYPHER</span>
+      <footer>
+        <div className="wrap foot-in">
+          <div className="foot-top">
+            <div>
+              <p className="foot-brand">Samuel Ekpo — DarkCypher</p>
+              <p className="foot-tag">
+                Co-founder of ADITH · CEO of Sterling Technologies. Building
+                software in Nigeria.
+              </p>
+              <a
+                className="foot-mail"
+                href="mailto:samueljackie157@gmail.com"
+              >
+                samueljackie157@gmail.com
+              </a>
+            </div>
+            <nav className="foot" aria-label="Footer">
+              <a href="#adith">ADITH</a>
+              <a href="#about">About</a>
+              <a href="#projects">Projects</a>
+              <a href="#skills">Skills</a>
+              <a href="#questions">Questions</a>
+              <a href="#contact">Contact</a>
+            </nav>
+          </div>
+          <div className="foot-bot">
+            <span>© 2026 Samuel Amos Ekpo. All rights reserved.</span>
+            <span>Built with intent in Calabar, Nigeria</span>
+            <a href="#top">Back to top</a>
+          </div>
+        </div>
       </footer>
-    </main>
+
+      <button
+        className="to-top"
+        id="toTop"
+        type="button"
+        aria-label="Back to top"
+      >
+        <i className="fa-solid fa-arrow-up"></i>
+      </button>
+
+      <PortfolioEffects />
+    </>
   );
 }

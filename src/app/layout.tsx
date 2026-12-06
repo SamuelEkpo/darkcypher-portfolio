@@ -1,26 +1,38 @@
-﻿
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Instrument_Sans,
+  Newsreader,
+} from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
+  weight: ["500", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
 });
 
 const siteUrl = "https://darkcypher-portfolio.vercel.app";
 
-const siteTitle =
-  "DarkCypher | Software Engineer, Web Developer & AI Automation";
+const siteTitle = "Samuel Ekpo — DarkCypher Portfolio";
 
 const siteDescription =
-  "Samuel Ekpo, known as DarkCypher, is a software engineer building websites, full-stack applications, and AI automation solutions. Explore his projects in software engineering, web development, and cybersecurity.";
+  "Samuel Amos Ekpo — DarkCypher. Nigerian software engineer and technology entrepreneur, co-founder of ADITH and CEO of Sterling Technologies.";
 
 const socialPreviewImage = "/images/darkcypher-social-preview.png";
 
@@ -53,18 +65,18 @@ export const metadata: Metadata = {
   keywords: [
     "DarkCypher",
     "Samuel Ekpo",
+    "Samuel Amos Ekpo",
+    "Sterling Technologies",
+    "ADITH",
     "Software Engineer",
+    "AI Engineer",
     "Web Developer",
     "Full-Stack Developer",
     "Next.js Developer",
     "React Developer",
     "AI Automation",
-    "AI Integration",
     "Cybersecurity",
-    "Ethical Hacking",
-    "Programming",
-    "Software Development",
-    "Website Development",
+    "Nigeria",
   ],
 
   category: "technology",
@@ -112,14 +124,33 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before first paint: restores the persisted theme (localStorage
+// "darkcypher-theme") or falls back to the OS colour-scheme preference.
+const themeInitScript = `(function(){try{var t=localStorage.getItem("darkcypher-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${instrument.variable} ${newsreader.variable}`}
+    >
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Icon-font stylesheets used by the design (Font Awesome + Devicon) */}
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css"
+        />
         {children}
       </body>
     </html>
