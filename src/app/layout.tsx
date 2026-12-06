@@ -128,6 +128,66 @@ export const metadata: Metadata = {
 // "darkcypher-theme") or falls back to the OS colour-scheme preference.
 const themeInitScript = `(function(){try{var t=localStorage.getItem("darkcypher-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
 
+// Structured data for search engines: Samuel (Person) and Sterling
+// Technologies (Organization), cross-linked by @id.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://darkcypher-portfolio.vercel.app/#samuel",
+      name: "Samuel Amos Ekpo",
+      alternateName: "DarkCypher",
+      jobTitle: "Software & AI Engineer",
+      description:
+        "Nigerian software engineer and technology entrepreneur. Co-founder of ADITH and CEO of Sterling Technologies; builder of AetherMind, Skyline Air and Corvo AI.",
+      url: "https://darkcypher-portfolio.vercel.app/",
+      image: "https://darkcypher-portfolio.vercel.app/portrait.webp",
+      email: "mailto:samueljackie157@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Calabar",
+        addressRegion: "Cross River State",
+        addressCountry: "NG",
+      },
+      worksFor: {
+        "@id": "https://darkcypher-portfolio.vercel.app/#sterling",
+      },
+      memberOf: {
+        "@type": "Organization",
+        name: "ADITH",
+        description: "Advancing Digital Innovation Through Human",
+      },
+      knowsAbout: [
+        "Software Engineering",
+        "AI Engineering",
+        "Automation",
+        "Cybersecurity",
+        "TypeScript",
+        "Next.js",
+        "Python",
+      ],
+      sameAs: [
+        "https://github.com/SamuelEkpo",
+        "https://x.com/Sterling_Tech19",
+      ],
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://darkcypher-portfolio.vercel.app/#sterling",
+      name: "Sterling Technologies",
+      slogan: "Technology That Moves Business Forward",
+      founder: {
+        "@id": "https://darkcypher-portfolio.vercel.app/#samuel",
+      },
+      sameAs: [
+        "https://www.instagram.com/sterling_tech19",
+        "https://x.com/Sterling_Tech19",
+      ],
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -141,6 +201,12 @@ export default function RootLayout({
       className={`${bricolage.variable} ${instrument.variable} ${newsreader.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Icon-font stylesheets used by the design (Font Awesome + Devicon) */}
         <link
