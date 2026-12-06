@@ -170,7 +170,7 @@ const structuredData = {
       sameAs: [
         "https://github.com/SamuelEkpo",
         "https://x.com/Sterling_Tech19",
-        "https://www.linkedin.com/in/samuel-jackie-b06160420/",
+        "https://www.linkedin.com/in/samuel-amos-ekpo-b06160420/",
       ],
     },
     {
