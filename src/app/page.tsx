@@ -275,8 +275,9 @@ export default function Home() {
                 </span>
                 <h3>AetherMind</h3>
                 <p>
-                  An AI software-engineering platform: code intelligence, a
-                  coding agent and developer automation for engineering teams.
+                  An AI software-engineering platform with controlled
+                  autonomy — Specialist Agents, an Engineering Lab, an SDK
+                  &amp; Plugin Ecosystem and Voice Engineering, all live.
                   <a
                     className="chip live"
                     href="https://aethermind-site.onrender.com"
@@ -284,6 +285,54 @@ export default function Home() {
                     rel="noopener"
                   >
                     <span className="cdot"></span>Live{" "}
+                    <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </p>
+              </article>
+              <article className="proj">
+                <span className="ptile">
+                  <i className="fa-solid fa-spider"></i>
+                </span>
+                <h3>Sterling Trade Bot</h3>
+                <p>
+                  An SEC insider-trading intelligence platform: Forms 3/4/5
+                  filing ingestion, amendment supersession, ownership
+                  tracking, cluster and pattern detection, animated
+                  spider-web relationship graphs and AI filing Q&amp;A. It
+                  observes and analyses filings only — it never places
+                  trades.
+                  <a
+                    className="chip live"
+                    href="https://insider-trades-crawler.onrender.com"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <span className="cdot"></span>Live{" "}
+                    <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                </p>
+              </article>
+              <article className="proj">
+                <span className="ptile">
+                  <i className="fa-solid fa-chart-line"></i>
+                </span>
+                <h3>Multi-Market Trading Platform</h3>
+                <p>
+                  A multi-market (crypto, stocks, forex) trading-intelligence
+                  platform with an automatic trading agent: market-data
+                  crawlers, a deterministic technical-analysis engine, a
+                  Gemini AI advisory layer, an independent risk engine with
+                  kill switch, backtesting and paper trading, broker-neutral
+                  execution adapters and an MT5 bridge expert advisor.
+                  Covered by 314 automated tests. Demo and paper trading
+                  only — live trading is locked.
+                  <a
+                    className="chip live"
+                    href="https://sterling-trading-web.onrender.com"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <span className="cdot"></span>Live demo{" "}
                     <i className="fa-solid fa-arrow-up-right-from-square"></i>
                   </a>
                 </p>
@@ -449,6 +498,9 @@ export default function Home() {
                     <li>
                       <i className="fa-solid fa-plug"></i>REST APIs
                     </li>
+                    <li>
+                      <i className="fa-solid fa-bolt"></i>FastAPI
+                    </li>
                   </ul>
                 </div>
                 <div className="skill-col">
@@ -492,6 +544,14 @@ export default function Home() {
                     <li>
                       <i className="fa-solid fa-gears"></i>Business automation
                     </li>
+                    <li>
+                      <i className="fa-solid fa-wand-magic-sparkles"></i>Gemini
+                      API integration
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-compass"></i>AI advisory
+                      systems
+                    </li>
                   </ul>
                 </div>
                 <div className="skill-col">
@@ -519,6 +579,42 @@ export default function Home() {
                     </li>
                     <li>
                       <i className="fa-brands fa-cloudflare"></i>Cloudflare
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-stream"></i>Redis Streams
+                    </li>
+                  </ul>
+                </div>
+                <div className="skill-col">
+                  <h3>Trading &amp; Market Data</h3>
+                  <ul>
+                    <li>
+                      <i className="fa-solid fa-chart-line"></i>Algorithmic
+                      trading systems
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-shield-halved"></i>Risk-engine
+                      design
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-clock-rotate-left"></i>
+                      Backtesting &amp; paper trading
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-robot"></i>MT5 / MQL5 expert
+                      advisors
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-file-lines"></i>SEC EDGAR data
+                      pipelines
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-database"></i>Market-data
+                      engineering
+                    </li>
+                    <li>
+                      <i className="fa-solid fa-wave-square"></i>PostgreSQL /
+                      TimescaleDB
                     </li>
                   </ul>
                 </div>
@@ -548,6 +644,10 @@ export default function Home() {
                 <span>Google Cloud</span>
                 <span>Cloudflare</span>
                 <span>REST APIs</span>
+                <span>FastAPI</span>
+                <span>Gemini API</span>
+                <span>MT5 / MQL5</span>
+                <span>SEC EDGAR</span>
               </div>
               <div className="mq-group" aria-hidden="true">
                 <span>TypeScript</span>
@@ -564,6 +664,10 @@ export default function Home() {
                 <span>Google Cloud</span>
                 <span>Cloudflare</span>
                 <span>REST APIs</span>
+                <span>FastAPI</span>
+                <span>Gemini API</span>
+                <span>MT5 / MQL5</span>
+                <span>SEC EDGAR</span>
               </div>
             </div>
           </div>

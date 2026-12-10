@@ -1,5 +1,6 @@
 
 export type ProjectStatus =
+  | "Live"
   | "In Progress"
   | "Under Review & Analysis"
   | "Pre-Launch Review";
@@ -17,6 +18,61 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "sterling-trade-bot",
+    name: "Sterling Trade Bot",
+    category: "Financial Data Intelligence",
+    status: "Live",
+    description:
+      "An SEC insider-trading intelligence platform that ingests Forms 3, 4 and 5 filings and turns them into structured, explorable intelligence. It observes and analyses filings only — it never places trades.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Neon",
+      "Render",
+      "Gemini API",
+    ],
+    highlights: [
+      "SEC Forms 3/4/5 filing ingestion pipelines",
+      "Amendment supersession so corrected filings never double-count",
+      "Insider ownership tracking across statements",
+      "Cluster and pattern detection with supporting evidence",
+      "Animated spider-web relationship graphs linking insiders and companies",
+      "AI filing Q&A grounded in the filing text (Gemini)",
+    ],
+    liveUrl: "https://insider-trades-crawler.onrender.com",
+  },
+  {
+    id: "multi-market-trading-platform",
+    name: "Multi-Market Trading Platform",
+    category: "Algorithmic Trading Systems",
+    status: "Live",
+    description:
+      "A multi-market (crypto, stocks, forex) trading-intelligence platform with an automatic trading agent: market-data crawlers feed a deterministic technical-analysis engine, a Gemini AI advisory layer offers analysis, and an independent risk engine approves or rejects every order. Demo and paper trading only — live trading is locked.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "TimescaleDB",
+      "Redis Streams",
+      "Next.js",
+      "TypeScript",
+      "MQL5",
+      "Gemini API",
+    ],
+    highlights: [
+      "Market-data crawlers across crypto, stocks and forex venues",
+      "Deterministic technical-analysis and market-regime engine",
+      "AI advisory layer (Gemini) that never holds broker credentials",
+      "Independent risk engine with kill switch and position limits",
+      "Backtesting and paper-trading engine",
+      "Broker-neutral execution adapters (Alpaca, OANDA, Coinbase paper)",
+      "MT5 bridge expert advisor executing HMAC-signed orders only",
+      "314 automated tests",
+    ],
+    liveUrl: "https://sterling-trading-web.onrender.com",
+  },
   {
     id: "sentineldesk",
     name: "SentinelDesk",
@@ -115,22 +171,26 @@ export const projects: Project[] = [
     id: "aethermind",
     name: "AetherMind",
     category: "AI Engineering",
-    status: "Pre-Launch Review",
+    status: "Live",
     description:
-      "An AI engineering initiative exploring intelligent software development systems. Its proposed direction includes codebase understanding, programming assistance, software architecture analysis, and automated development workflows using local and cloud-based AI models.",
+      "An AI software-engineering platform with controlled autonomy: it plans, asks for approval, executes and verifies. Specialist Agents, the Engineering Lab, the SDK & Plugin Ecosystem and Voice Engineering are all live.",
     technologies: [
       "Artificial Intelligence",
-      "Transformer Models",
-      "Open-Weight Models",
-      "Local AI",
-      "Cloud AI",
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Gemini API",
     ],
     highlights: [
-      "AI-assisted programming workflows",
-      "Software architecture exploration",
-      "Code generation and debugging assistance",
+      "Specialist Agents with plan → approve → execute → verify workflow",
+      "Engineering Lab for testing, debugging and API work",
+      "SDK & Plugin Ecosystem with permission-gated tools",
+      "Voice Engineering with Gemini transcription",
+      "Codebase understanding and architecture analysis",
       "Hybrid local and cloud AI architecture",
-      "Custom Transformer model research",
     ],
+    liveUrl: "https://aethermind-site.onrender.com",
   },
 ];

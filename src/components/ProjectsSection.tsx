@@ -3,6 +3,7 @@ import Link from "next/link";
 import { projects, type ProjectStatus } from "../data/projects";
 
 const statusClasses: Record<ProjectStatus, string> = {
+  Live: "project-status-live",
   "In Progress": "project-status-progress",
   "Under Review & Analysis": "project-status-review",
   "Pre-Launch Review": "project-status-prelaunch",
